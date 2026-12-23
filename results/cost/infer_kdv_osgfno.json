@@ -1,0 +1,19 @@
+{
+ "method": "kdv_osgfno",
+ "framework": "torch",
+ "params": 101179,
+ "batch": 200,
+ "steps": 100,
+ "model_calls": 10,
+ "rollout_s": 0.023468323051929474,
+ "rollout_spread": 0.00662064088460934,
+ "flops": 5564416000.0,
+ "flops_by": {
+  "aten.addmm": 22528000.0,
+  "fft": 788480000.0,
+  "aten.bmm": 743424000.0,
+  "aten.convolution": 4009984000.0
+ },
+ "peak_mem_bytes": 34503168,
+ "device": "Tesla V100-PCIE-32GB"
+}

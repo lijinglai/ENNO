@@ -1,0 +1,16 @@
+{
+ "params": 74346,
+ "train_time_s": 12660.9,
+ "final_loss": 0.08161815255880356,
+ "steps": 10000,
+ "batch": 20,
+ "config": {
+  "o": 16,
+  "m": 12,
+  "r": 6,
+  "t_in": 10
+ },
+ "train_noise": 0.2,
+ "method": "kno_noise20",
+ "seed": 2
+}

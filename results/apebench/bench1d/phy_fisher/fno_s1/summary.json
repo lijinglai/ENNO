@@ -1,0 +1,21 @@
+{
+ "summary": {
+  "name": "bench1d/phy_fisher/fno_s1",
+  "network": "FNO;12;18;4;gelu",
+  "scenario": "phy_fisher",
+  "dims": 1,
+  "optim": "adam;10_000;warmup_cosine;0.0;1e-3;2_000",
+  "batch": 20,
+  "params": 32527,
+  "train_time_s": 112.5,
+  "dt": 0.001,
+  "finite_rollout": true,
+  "final_loss": 4.093997176823905e-07,
+  "mean_nRMSE": {
+   "t=0.001": 0.0014305432559922338,
+   "t=0.01": 0.01041943859308958,
+   "t=0.1": 0.05157197639346123
+  },
+  "mean_nRMSE_mean": 0.06898391246795654
+ }
+}

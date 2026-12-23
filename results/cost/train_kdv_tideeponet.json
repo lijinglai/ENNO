@@ -1,0 +1,21 @@
+{
+ "framework": "torch",
+ "warm": 50,
+ "block": 200,
+ "blocks_s": [
+  1.3165771951898932,
+  1.3053877470083535,
+  1.298462525010109
+ ],
+ "per_update_s": 0.006526938735041767,
+ "per_update_spread": 0.013876850170609476,
+ "flops_per_update": 5753290752.0,
+ "flops_by": {
+  "aten.addmm": 2462466048.0,
+  "aten.mm": 3290824704.0
+ },
+ "peak_mem_bytes": 152359936,
+ "wall_s": 7.372520923614502,
+ "reserved_bytes": 167772160,
+ "device": "Tesla V100-PCIE-32GB"
+}

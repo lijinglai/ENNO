@@ -1,0 +1,21 @@
+{
+ "summary": {
+  "name": "bench1d/phy_fisher/res_s2",
+  "network": "Res;26;8;relu",
+  "scenario": "phy_fisher",
+  "dims": 1,
+  "optim": "adam;10_000;warmup_cosine;0.0;1e-3;2_000",
+  "batch": 20,
+  "params": 32943,
+  "train_time_s": 144.7,
+  "dt": 0.001,
+  "finite_rollout": true,
+  "final_loss": 2.1723408849538828e-08,
+  "mean_nRMSE": {
+   "t=0.001": 0.0002943270083051175,
+   "t=0.01": 0.0014424527762457728,
+   "t=0.1": 0.004745769314467907
+  },
+  "mean_nRMSE_mean": 0.00393214076757431
+ }
+}

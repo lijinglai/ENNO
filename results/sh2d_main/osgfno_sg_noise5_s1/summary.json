@@ -1,0 +1,46 @@
+{
+ "summary": {
+  "params": 58315,
+  "train_time_s": 12378.9,
+  "final_loss": 0.0004406502121128142,
+  "steps": 10000,
+  "batch": 128,
+  "config": {
+   "problem_dim": 1,
+   "modes1": 10,
+   "modes2": 10,
+   "depth": 4,
+   "width": 6,
+   "activation": "gelu"
+  },
+  "K": 10,
+  "sg_lambda": 1.0,
+  "step_range": [
+   0.1,
+   1.0
+  ],
+  "inference": "direct (q jumps of K dt + one jump of r dt)",
+  "train_noise": 0.05,
+  "method": "osgfno_sg_noise5",
+  "seed": 1,
+  "dt": 0.1,
+  "eval_start_frame": 9,
+  "eval_steps": 191,
+  "finite_rollout": true,
+  "nRMSE_steps": {
+   "1": 0.003834327682852745,
+   "2": 0.0047338721342384815,
+   "5": 0.007677826099097729,
+   "10": 0.014746313914656639,
+   "20": 0.01783767342567444,
+   "50": 0.03242246434092522,
+   "100": 0.06084047630429268,
+   "150": 0.09886715561151505,
+   "191": 0.11732702702283859
+  },
+  "mean_nRMSE_first100": 0.03153175115585327,
+  "mean_nRMSE_all": 0.06068505719304085,
+  "half_step_rel_l2": 0.0026404696982353926,
+  "t32_rel_l2": 0.004365906119346619
+ }
+}

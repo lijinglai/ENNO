@@ -1,0 +1,19 @@
+{
+ "name": "bench1d/phy_fisher/res_s1",
+ "network": "Res;26;8;relu",
+ "scenario": "phy_fisher",
+ "dims": null,
+ "apebench_optim": true,
+ "train_samples": null,
+ "train_horizon": null,
+ "test_samples": null,
+ "test_horizon": null,
+ "dt": null,
+ "ic_warmup": null,
+ "train_config": "one",
+ "steps": 20000,
+ "batch": 64,
+ "lr": 0.001,
+ "warmup": 2000,
+ "seed": 1
+}

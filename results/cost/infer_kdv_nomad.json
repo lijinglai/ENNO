@@ -1,0 +1,16 @@
+{
+ "method": "kdv_nomad",
+ "framework": "torch",
+ "params": 100040,
+ "batch": 200,
+ "steps": 100,
+ "model_calls": 10,
+ "rollout_s": 0.012432873249053955,
+ "rollout_spread": 0.0030295071887779315,
+ "flops": 24065424000.0,
+ "flops_by": {
+  "aten.addmm": 24065424000.0
+ },
+ "peak_mem_bytes": 42416640,
+ "device": "Tesla V100-PCIE-32GB"
+}

@@ -1,0 +1,19 @@
+{
+ "name": "bench1d/phy_burgers_sc/dil_s2",
+ "network": "Dil;2;32;2;relu",
+ "scenario": "phy_burgers_sc",
+ "dims": null,
+ "apebench_optim": true,
+ "train_samples": null,
+ "train_horizon": 500,
+ "test_samples": null,
+ "test_horizon": 2000,
+ "dt": 0.01,
+ "ic_warmup": null,
+ "train_config": "one",
+ "steps": 20000,
+ "batch": 64,
+ "lr": 0.001,
+ "warmup": 2000,
+ "seed": 2
+}

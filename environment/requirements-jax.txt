@@ -1,0 +1,12 @@
+# Python 3.10. Versions used for the paper.
+jax[cuda12]==0.6.2
+equinox==0.13.8
+optax==0.2.8
+jaxtyping==0.3.7
+exponax==0.1.0
+trainax==0.0.2
+pdequinox==0.1.2
+apebench==0.1.1
+numpy==2.2.6
+scipy==1.15.3
+matplotlib==3.10.9

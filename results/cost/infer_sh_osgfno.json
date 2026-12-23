@@ -1,0 +1,19 @@
+{
+ "method": "sh_osgfno",
+ "framework": "torch",
+ "params": 58315,
+ "batch": 30,
+ "steps": 100,
+ "model_calls": 10,
+ "rollout_s": 0.05957478238269687,
+ "rollout_spread": 0.0009934664844701766,
+ "flops": 22965217864.49643,
+ "flops_by": {
+  "aten.addmm": 184320000.0,
+  "fft": 13495777864.496412,
+  "aten.bmm": 69120000.0,
+  "aten.convolution": 9216000000.0
+ },
+ "peak_mem_bytes": 231443968,
+ "device": "Tesla V100-PCIE-32GB"
+}

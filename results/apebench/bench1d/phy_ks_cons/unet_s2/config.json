@@ -1,0 +1,19 @@
+{
+ "name": "bench1d/phy_ks_cons/unet_s2",
+ "network": "UNet;12;2;relu",
+ "scenario": "phy_ks_cons",
+ "dims": null,
+ "apebench_optim": true,
+ "train_samples": null,
+ "train_horizon": 500,
+ "test_samples": null,
+ "test_horizon": 2000,
+ "dt": 0.01,
+ "ic_warmup": 5000,
+ "train_config": "one",
+ "steps": 20000,
+ "batch": 64,
+ "lr": 0.001,
+ "warmup": 2000,
+ "seed": 2
+}

@@ -1,0 +1,25 @@
+{
+ "framework": "torch",
+ "warm": 50,
+ "block": 200,
+ "blocks_s": [
+  16.69876839220524,
+  16.70169853186235,
+  16.707756208255887
+ ],
+ "per_update_s": 0.08350849265931175,
+ "per_update_spread": 0.0005381378446929892,
+ "flops_per_update": 3170304000.0,
+ "flops_by": {
+  "aten.addmm": 61440000.0,
+  "fft": 716800000.0,
+  "aten.bmm": 1966080000.0,
+  "aten.convolution": 81920000.0,
+  "aten.mm": 180224000.0,
+  "aten.convolution_backward": 163840000.0
+ },
+ "peak_mem_bytes": 102017024,
+ "wall_s": 64.46554899215698,
+ "reserved_bytes": 150994944,
+ "device": "Tesla V100-PCIE-32GB"
+}

@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv*/
+data/*
+!data/README.md
+*.log
+results/**/pred.npz
+results/**/*_logs/
+results/analysis/weights/
+.DS_Store

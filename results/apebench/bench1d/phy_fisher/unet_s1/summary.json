@@ -1,0 +1,21 @@
+{
+ "summary": {
+  "name": "bench1d/phy_fisher/unet_s1",
+  "network": "UNet;12;2;relu",
+  "scenario": "phy_fisher",
+  "dims": 1,
+  "optim": "adam;10_000;warmup_cosine;0.0;1e-3;2_000",
+  "batch": 20,
+  "params": 27193,
+  "train_time_s": 176.5,
+  "dt": 0.001,
+  "finite_rollout": true,
+  "final_loss": 1.7225678448085091e-06,
+  "mean_nRMSE": {
+   "t=0.001": 0.002556005259975791,
+   "t=0.01": 0.02185535989701748,
+   "t=0.1": 0.2870250940322876
+  },
+  "mean_nRMSE_mean": 0.2641562521457672
+ }
+}

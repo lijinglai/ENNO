@@ -1,0 +1,18 @@
+{
+ "method": "kdv_enno",
+ "framework": "jax",
+ "params": 2281,
+ "batch": 200,
+ "steps": 100,
+ "model_calls": 100,
+ "rollout_s": 0.0117029151879251,
+ "rollout_spread": 0.005226402434300517,
+ "flops": 11409920000.0,
+ "flops_by": {
+  "fft": 268800000.0,
+  "dot_general": 11141120000.0
+ },
+ "flops_notes": [],
+ "peak_mem_bytes": 211278592,
+ "device": "Tesla V100-PCIE-32GB"
+}

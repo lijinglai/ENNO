@@ -1,0 +1,25 @@
+{
+ "params": 58315,
+ "train_time_s": 7815.9,
+ "final_loss": 0.0003929481317754835,
+ "steps": 10000,
+ "batch": 128,
+ "config": {
+  "problem_dim": 1,
+  "modes1": 10,
+  "modes2": 10,
+  "depth": 4,
+  "width": 6,
+  "activation": "gelu"
+ },
+ "K": 10,
+ "sg_lambda": 1.0,
+ "step_range": [
+  0.1,
+  1.0
+ ],
+ "inference": "direct (q jumps of K dt + one jump of r dt)",
+ "train_noise": 0.05,
+ "method": "osgfno_sg_noise5",
+ "seed": 4
+}

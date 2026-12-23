@@ -1,0 +1,19 @@
+{
+ "method": "sh_fno",
+ "framework": "jax",
+ "params": 57787,
+ "batch": 30,
+ "steps": 100,
+ "model_calls": 100,
+ "rollout_s": 0.2638668389990926,
+ "rollout_spread": 0.0006509806423235129,
+ "flops": 159610578644.96387,
+ "flops_by": {
+  "conv_general_dilated": 23961600000.0,
+  "fft": 134957778644.96387,
+  "dot_general": 691200000.0
+ },
+ "flops_notes": [],
+ "peak_mem_bytes": 386995456,
+ "device": "Tesla V100-PCIE-32GB"
+}

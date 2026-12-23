@@ -1,0 +1,22 @@
+{
+ "name": "fno_noise20_s2",
+ "network": "FNO;10;6;4;gelu",
+ "scenario": "phy_sh",
+ "dims": 2,
+ "apebench_optim": true,
+ "train_samples": null,
+ "train_horizon": null,
+ "test_samples": null,
+ "test_horizon": null,
+ "dt": null,
+ "ic_warmup": null,
+ "train_config": "one",
+ "steps": 20000,
+ "batch": 64,
+ "lr": 0.001,
+ "warmup": 2000,
+ "seed": 2,
+ "out_root": "results/sh2d_main",
+ "eval_start": 9,
+ "noise": 0.2
+}

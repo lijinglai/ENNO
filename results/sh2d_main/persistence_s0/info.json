@@ -1,0 +1,6 @@
+{
+ "params": 0,
+ "train_time_s": 0.0,
+ "method": "persistence",
+ "seed": 0
+}

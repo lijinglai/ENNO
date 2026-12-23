@@ -1,0 +1,23 @@
+{
+ "model": "tideeponet",
+ "data": "data",
+ "tag": "192_ir069_full_obs2",
+ "test_tag": "192_ir069_full",
+ "norm": "ir069_full_norm.json",
+ "n_train": 10340,
+ "n_val": 500,
+ "n_test": 2439,
+ "obs_stride": 2,
+ "KJ": 6,
+ "steps": 50000,
+ "batch": 16,
+ "lr": 0.001,
+ "val_every": 1000,
+ "log_every": 500,
+ "eval_steps": "1,2,3,4,6,12",
+ "eval_batch": 25,
+ "seed": 0,
+ "out_root": "runs",
+ "name": "ir069f_tideeponet_s0",
+ "time_budget": 450.0
+}

@@ -1,0 +1,21 @@
+{
+ "summary": {
+  "name": "bench1d/phy_fisher/conv_s2",
+  "network": "Conv;34;10;relu",
+  "scenario": "phy_fisher",
+  "dims": 1,
+  "optim": "adam;10_000;warmup_cosine;0.0;1e-3;2_000",
+  "batch": 20,
+  "params": 31757,
+  "train_time_s": 110.7,
+  "dt": 0.001,
+  "finite_rollout": true,
+  "final_loss": 1.311978934381841e-07,
+  "mean_nRMSE": {
+   "t=0.001": 0.0008103116415441036,
+   "t=0.01": 0.004900739062577486,
+   "t=0.1": 0.019016357138752937
+  },
+  "mean_nRMSE_mean": 0.014580956660211086
+ }
+}

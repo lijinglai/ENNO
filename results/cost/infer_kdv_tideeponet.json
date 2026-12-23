@@ -1,0 +1,17 @@
+{
+ "method": "kdv_tideeponet",
+ "framework": "torch",
+ "params": 100288,
+ "batch": 200,
+ "steps": 100,
+ "model_calls": 400,
+ "rollout_s": 0.11822751397266984,
+ "rollout_spread": 0.004551886548235597,
+ "flops": 16639590400.0,
+ "flops_by": {
+  "aten.addmm": 14018150400.0,
+  "aten.mm": 2621440000.0
+ },
+ "peak_mem_bytes": 10943488,
+ "device": "Tesla V100-PCIE-32GB"
+}

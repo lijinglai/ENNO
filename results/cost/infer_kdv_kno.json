@@ -1,0 +1,20 @@
+{
+ "method": "kdv_kno",
+ "framework": "torch",
+ "params": 104890,
+ "batch": 200,
+ "steps": 100,
+ "model_calls": 100,
+ "rollout_s": 0.24546991987153888,
+ "rollout_spread": 0.004115730429463514,
+ "flops": 110592000000.0,
+ "flops_by": {
+  "aten.addmm": 6144000000.0,
+  "fft": 28672000000.0,
+  "aten.bmm": 65536000000.0,
+  "aten.convolution": 8192000000.0,
+  "aten.mm": 2048000000.0
+ },
+ "peak_mem_bytes": 46460928,
+ "device": "Tesla V100-PCIE-32GB"
+}

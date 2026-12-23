@@ -1,0 +1,22 @@
+{
+ "framework": "jax",
+ "warm": 50,
+ "block": 200,
+ "blocks_s": [
+  2.5759034110233188,
+  2.5803666999563575,
+  2.559091294184327
+ ],
+ "per_update_s": 0.012879517055116594,
+ "per_update_spread": 0.00825939578362464,
+ "flops_per_update": 2736208310.7493973,
+ "flops_by": {
+  "conv_general_dilated": 473088000.0,
+  "fft": 2249296310.7493978,
+  "dot_general": 13824000.0
+ },
+ "peak_mem_bytes": 1862147840,
+ "wall_s": 26.678322553634644,
+ "device": "Tesla V100-PCIE-32GB",
+ "flops_notes": []
+}

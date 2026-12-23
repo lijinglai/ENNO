@@ -1,0 +1,16 @@
+{
+ "method": "sh_ewsindy",
+ "framework": "torch",
+ "params": null,
+ "batch": 30,
+ "steps": 100,
+ "model_calls": 4000,
+ "rollout_s": 1.7892917459830642,
+ "rollout_spread": 0.00030000977760487394,
+ "flops": 337450679020.12665,
+ "flops_by": {
+  "fft": 337450679020.12665
+ },
+ "peak_mem_bytes": 75506176,
+ "device": "Tesla V100-PCIE-32GB"
+}
