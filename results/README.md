@@ -51,8 +51,9 @@ Runs `mw_<method>_s<seed>`; ENNO: `mw_d<degree>`, `mw_d4_t2`, `_t2_10`, `_t2_4_1
 
 ## `sevir/`
 
-Runs `ir069f_<method>_s<seed>`: `encrec` ENNO with ten input frames, `enc` without the reconstruction term, `enc1rec` and
-`enc1` one input frame with and without that term, `noenc` no encoder, `noencw74` the same with a wider network `f`; `kno`,
+Runs `ir069f_<method>_s<seed>`: `encrec_couple` ENNO with ten input frames and coupled latent fields (main model); with
+independent latent fields: `encrec` ten input frames, `enc` the same without the reconstruction term, `enc1rec` and
+`enc1` one input frame with and without that term; `noenc` no encoder, `noencw74` the same with a wider network `f`; `kno`,
 `convlstm`, `nomad` ten input frames; `kno1`, `osgfno`, `tideeponet` one; `pysteps` two; `ewsindy_sel` E-WSINDy with the
 selected threshold, `ewsindy` with the fixed one (every rollout diverges).
 

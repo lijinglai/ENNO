@@ -3,7 +3,8 @@ minutes, u = (x - mean) / std of the training data).
 
 Model: enno/model_nd.py with the settings of the Swift-Hohenberg example (d = 4, M = 2, rho = 2, K = N // 3, f = 3 x 29
 SiLU). --latent M --tin T: encoder from the last T observed frames to M latent fields and decoder, both pointwise MLPs;
-without --latent the state is the last frame.
+without --latent the state is the last frame. --couple: the latent fields are coupled through f (enno/coupled_nd.py);
+without it they evolve independently.
 Training: from random start frames, each step size s*dt in --taus runs over --rollout frames; the loss is the sum over the
 step sizes of the MSE over the path (plus --recon times the MSE of the decoded initial state); Adam, learning rate 1e-3
 (symbol 1e-2), 1000 warm-up updates, cosine decay over the last 20%, batch 32. The model with the lowest validation
@@ -16,9 +17,10 @@ min) are times never observed in training.
 Test: for each step e in --eval-steps (5-min frames), lead L is reached by floor(L / e) steps of e and one step of the
 remainder; pooled MSE per lead ("anylead" in test_*.json).
 
-The commands of all reported runs are in sevir/run_sevir.sh. The main model (ten input frames, four latent fields):
-    python sevir/train_sevir.py --name ir069f_encrec_s0 --seed 0 --obs-stride 2 --taus 2,4 --rollout 12 --phi1 \\
-        --steps 50000 --val-every 1000 --eval-steps 1,2,3,4,6,12 --tin 10 --latent 4 --recon 1
+The commands of all reported runs are in sevir/run_sevir.sh. The main model (ten input frames, four coupled latent
+fields):
+    python sevir/train_sevir.py --name ir069f_encrec_couple_s0 --seed 0 --obs-stride 2 --taus 2,4 --rollout 12 --phi1 \\
+        --steps 50000 --val-every 1000 --eval-steps 1,2,3,4,6,12 --tin 10 --latent 4 --recon 1 --couple
 """
 import argparse
 import json
@@ -34,7 +36,7 @@ import optax
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
-from enno import ENNOnd, spectral_features_nd  # noqa: E402
+from enno import CoupledENNOnd, ENNOnd, spectral_features_nd  # noqa: E402
 
 p = argparse.ArgumentParser()
 p.add_argument("--data", default=os.path.join(ROOT, "data", "sevir"))
@@ -64,6 +66,9 @@ p.add_argument("--zero-out", action="store_true")
 p.add_argument("--tin", type=int, default=1, help="input frames (history) fed to the encoder")
 p.add_argument("--latent", type=int, default=0,
                help="number of latent fields M; 0 = no encoder-decoder (the state is the last input frame)")
+p.add_argument("--couple", action="store_true",
+               help="f reads the features of all latent fields and returns one value per field; "
+                    "default: the same scalar f for every field")
 p.add_argument("--recon", type=float, default=0.0,
                help="weight of the lead-0 reconstruction term ||R[E(history)] - u_0||^2 in the training loss")
 p.add_argument("--enc-width", type=int, default=64)
@@ -150,14 +155,17 @@ print("feature scales:", np.round(feat_scale, 5), " output scale:", f"{out_scale
 # ---------------- model / optimiser ----------------
 key = jax.random.PRNGKey(args.seed)
 key, mk = jax.random.split(key)
-core = ENNOnd(n_dims=2, L=L, N=N, d=args.d, M=args.M, rho=args.rho, K=args.K, width=args.width, depth=args.depth,
-              activation=args.act, phi1=args.phi1, feat_scale=feat_scale, out_scale=out_scale,
-              zero_out=args.zero_out, pos_enc=args.pos_enc, key=mk)
+core_args = dict(n_dims=2, L=L, N=N, d=args.d, M=args.M, rho=args.rho, K=args.K, width=args.width, depth=args.depth,
+                 activation=args.act, phi1=args.phi1, feat_scale=feat_scale, out_scale=out_scale,
+                 zero_out=args.zero_out, pos_enc=args.pos_enc, key=mk)
+assert not args.couple or args.latent > 0, "--couple needs latent fields (--latent)"
+core = CoupledENNOnd(n_fields=args.latent, **core_args) if args.couple else ENNOnd(**core_args)
 
 
 class LatentENNO(eqx.Module):
-    """Latent rollout: w_0 = E[u_{-T_in+1..0}] (pointwise MLP R^T_in -> R^M), each latent field advanced
-    by the same ENNO step, u_j = R[w_j] (pointwise MLP R^M -> R). latent = 0: E = last frame, R = identity."""
+    """Latent rollout: w_0 = E[u_{-T_in+1..0}] (pointwise MLP R^T_in -> R^M), one ENNO step for all latent fields together
+    (coupled) or for each of them separately, u_j = R[w_j] (pointwise MLP R^M -> R). latent = 0: E = last frame,
+    R = identity."""
     core: ENNOnd
     enc: eqx.nn.MLP | None
     dec: eqx.nn.MLP | None
@@ -169,6 +177,8 @@ class LatentENNO(eqx.Module):
         return jax.vmap(self.enc, in_axes=1, out_axes=1)(flat).reshape((-1,) + hist.shape[1:])
 
     def step(self, w, tau):                                   # (M, N, N) -> (M, N, N)
+        if isinstance(self.core, CoupledENNOnd):
+            return self.core(w, tau)
         return jax.vmap(lambda f: self.core(f[None], tau)[0])(w)
 
     def decode(self, w):                                      # (M, N, N) -> (N, N)
@@ -191,7 +201,8 @@ n_params = sum(x.size for x in jax.tree_util.tree_leaves(eqx.filter(model, eqx.i
 n_core = sum(x.size for x in jax.tree_util.tree_leaves(eqx.filter(core, eqx.is_array)))
 print(f"params: {n_params} (ENNO core {n_core}: MLP {args.width}x{args.depth} {args.act}, d={args.d}, "
       f"2M={2 * args.M}, rho={args.rho}, K={core.K}, phi1={args.phi1}; T_in={TIN}, latent fields={args.latent}"
-      f"{f', encoder/decoder {args.enc_depth}x{args.enc_width}' if args.latent else ''})", flush=True)
+      f"{f', encoder/decoder {args.enc_depth}x{args.enc_width}' if args.latent else ''}"
+      f"{', coupled through f' if args.couple else ''})", flush=True)
 
 steps = [int(s) for s in args.taus.split(",")]
 taus = [s * dt for s in steps]

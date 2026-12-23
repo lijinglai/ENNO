@@ -18,7 +18,7 @@ and its supplement, and the stored results from which the tables and figures are
 
 | Folder | Content |
 |---|---|
-| `enno/` | the model in one (`model.py`) and two (`model_nd.py`) space dimensions, error measures of the APEBench data (`scoring.py`) |
+| `enno/` | the model in one (`model.py`) and two (`model_nd.py`) space dimensions, coupled latent fields (`coupled_nd.py`), error measures of the APEBench data (`scoring.py`) |
 | `train_enno.py`, `run_apebench_net.py` | training of ENNO and of the APEBench networks on APEBench scenarios (1D and 2D) |
 | `kdv/` | KdV: data, ENNO, OSG-FNO, KNO, TI-DeepONet, NOMAD, E-WSINDy, evaluation, ablations |
 | `swift_hohenberg/` | Swift–Hohenberg: the same for ENNO, FNO, OSG-FNO, KNO, E-WSINDy |
@@ -89,7 +89,7 @@ seeds, 0 to 4, unless noted).
 | Supplement: other grids | `python resolution/make_ref.py --case kdv` and `--case sh`, then `bash resolution/run_all.sh GPU jax`, `... torch` | `results/resolution` |
 | Supplement: APEBench | `bash apebench_1d/bench1d_all.sh` (three seeds) | `results/enno/bench1d`, `results/apebench/bench1d` |
 
-Training one ENNO model takes about 2 minutes on KdV and 40 minutes on Swift–Hohenberg (one V100) and 4.5 hours on SEVIR
+Training one ENNO model takes about 2 minutes on KdV and 40 minutes on Swift–Hohenberg (one V100) and 2.5 hours on SEVIR
 (one A100, ten input frames).
 
 Training again overwrites the stored results of the same name; copy `results/` first to keep them. Repeated GPU runs with the

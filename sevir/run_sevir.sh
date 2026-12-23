@@ -4,8 +4,9 @@
 #   bash sevir/run_sevir.sh PART [SEED ...]          default seeds 0 1 2 3 4
 # PART: enno, kno, convlstm, nomad                                  ten input frames (main table)
 #       osgfno, enno_state, kno1, tideeponet, pysteps, ewsindy      one or two input frames
-#       ablation                                                    ENNO without reconstruction term, with one input frame, or
-#                                                                   with a wider f and no encoder (seed 0 in the paper)
+#       independent                                                 ENNO with independent instead of coupled latent fields
+#       ablation                                                    the latter without reconstruction term or with one input
+#                                                                   frame; no encoder and a wider f (seed 0 in the paper)
 #       figures                                                     predictions for one test event and the figures
 #       tables                                                      LaTeX rows from the stored results
 # The training scripts accept --time-budget SECONDS: they stop with a checkpoint, and the same command resumes them.
@@ -31,6 +32,9 @@ torch_run() {   # torch_run NAME SCRIPT FLAGS...
 
 case $PART in
 enno)
+    source env_jax.sh
+    enno encrec_couple --tin 10 --latent 4 --recon 1 --couple ;;
+independent)
     source env_jax.sh
     enno encrec --tin 10 --latent 4 --recon 1 ;;
 enno_state)

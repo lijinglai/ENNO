@@ -31,7 +31,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RES = os.path.join(ROOT, "results", "sevir")
 OUT = os.path.join(RES, "figures")
 os.makedirs(OUT, exist_ok=True)
-NAME = dict(enno="ir069f_encrec_s0", kno="ir069f_kno_s0", osgfno="ir069f_osgfno_s0", convlstm="ir069f_convlstm_s0")[a.model]
+NAME = dict(enno="ir069f_encrec_couple_s0",kno="ir069f_kno_s0", osgfno="ir069f_osgfno_s0", convlstm="ir069f_convlstm_s0")[a.model]
 KEY = dict(enno="10min", kno="10min+interp", osgfno="60min", convlstm="10min+interp")[a.model]
 norm = json.load(open(f"{ROOT}/data/sevir/ir069_full_norm.json"))
 OFF, SC = float(norm["mean"]), float(norm["std"])
@@ -45,7 +45,7 @@ if a.model == "enno":
     sys.argv = ("train_sevir.py --dataset ir069 --tag 192_ir069_full_obs2 --test-tag 192_ir069_full --norm "
                 "ir069_full_norm.json --n-train 10340 --n-val 500 --n-test 2439 --obs-stride 2 --taus 2,4 --rollout 12 "
                 "--phi1 --steps 50000 --val-every 1000 --eval-steps 1,2,3,4,6,12 --seed 0 --tin 10 --latent 4 --recon 1 "
-                "--name figures").split()
+                "--couple --name figures").split()
     g = {"__name__": "head", "__file__": os.path.join(HERE, "train_sevir.py")}
     exec(compile(head, "train_sevir_head", "exec"), g)
     eqx, jnp = g["eqx"], g["jnp"]

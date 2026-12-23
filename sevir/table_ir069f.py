@@ -30,19 +30,20 @@ def tex(lab, a, sd=True):
 pers = np.array(json.load(open(os.path.join(R, "ir069f_encrec_s1", "test_persistence.json")))["anylead"]["5min"]["mse"]) * 100
 pers = np.append(pers[I], pers.mean())[None]
 print("% main table (ten input frames)")
-print(tex("ENNO & 11.7k", load("encrec", "10min")))
+print(tex("ENNO & 12.3k", load("encrec_couple", "10min")))
 print(tex("KNO & 74k", load("kno", "10min+interp")))
 print(tex("ConvLSTM & 740k", load("convlstm", "10min+interp")))
 print(tex("NOMAD & 474k", load("nomad", "direct")))
 print(tex("Persistence & ---", pers))
 print("% ablation (means)")
-for lab, n in (("main", "encrec"), ("no recon", "enc"), ("one frame, enc", "enc1rec"), ("one frame, no enc", "noenc"),
+for lab, n in (("main", "encrec_couple"), ("independent fields", "encrec"), ("independent fields, no recon", "enc"),
+               ("independent fields, one frame", "enc1rec"), ("one frame, no enc", "noenc"),
                ("one frame, no enc, w74", "noencw74")):
     a = load(n, "10min")
     print(tex(f"{lab} ({len(a)} seeds)", a, sd=False))
 print("% main model, other prediction steps")
 for k in ("5min", "10min", "15min", "20min", "30min", "60min"):
-    print(tex(f"step {k}", load("encrec", k), sd=False))
+    print(tex(f"step {k}", load("encrec_couple", k), sd=False))
 print("% one or two input frames")
 print(tex("OSG-FNO & 84k", load("osgfno", "60min")))
 print(tex("ENNO, no encoder--decoder & 2.0k", load("noenc", "10min")))

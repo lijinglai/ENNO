@@ -171,7 +171,7 @@ model = ENNO(L=L, N=N, d=args.d, M=args.M, rho=args.rho, K=K, width=args.width, 
 
 
 class Latent(eqx.Module):
-    """Latent extension (paper Eq. latentrollout): w0 = E[u_{t-(T_in-1)s}, ..., u_t] (pointwise MLP R^T_in -> R^M),
+    """Latent extension with independent latent fields: w0 = E[u_{t-(T_in-1)s}, ..., u_t] (pointwise MLP R^T_in -> R^M),
     every latent field advanced by the same ENNO step, u = R[w] (pointwise MLP R^M -> R). Both maps are residual
     with a zero-initialised output layer, so the model starts as the identity encoder/decoder on the last frame."""
     core: ENNO
