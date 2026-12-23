@@ -84,7 +84,7 @@ seeds, 0 to 4, unless noted).
 | Wave flume | `bash flume/run_flume.sh PART` | `results/flume` |
 | SEVIR | `bash sevir/run_sevir.sh PART` | `results/sevir` |
 | Supplement: hypotheses and constants of the stability bounds | `python analysis/export_weights.py`, then `stability_states.py kdv`, `stability_states.py sh`, `stability_constants.py` | `results/analysis` |
-| Supplement: recovered right-hand sides | `python analysis/reconstruction_kdv.py`, `reconstruction_sh.py` | `results/analysis` |
+| Not reported in the paper: recovered right-hand sides | `python analysis/reconstruction_kdv.py`, `reconstruction_sh.py` | `results/analysis` |
 | Supplement: computational cost | `bash cost/train_all.sh GPU`, `cost/infer_all.sh GPU`, `cost/ewsindy_cpu.sh` | `results/cost` |
 | Supplement: other grids | `python resolution/make_ref.py --case kdv` and `--case sh`, then `bash resolution/run_all.sh GPU jax`, `... torch` | `results/resolution` |
 | Supplement: APEBench | `bash apebench_1d/bench1d_all.sh` (three seeds) | `results/enno/bench1d`, `results/apebench/bench1d` |
