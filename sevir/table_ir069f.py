@@ -31,6 +31,7 @@ pers = np.array(json.load(open(os.path.join(R, "ir069f_encrec_s1", "test_persist
 pers = np.append(pers[I], pers.mean())[None]
 print("% main table (ten input frames)")
 print(tex("ENNO & 12.3k", load("encrec_couple", "10min")))
+print(tex("OSG-FNO & 84k", load("osg10", "30min")))
 print(tex("KNO & 74k", load("kno", "10min+interp")))
 print(tex("ConvLSTM & 740k", load("convlstm", "10min+interp")))
 print(tex("NOMAD & 474k", load("nomad", "direct")))

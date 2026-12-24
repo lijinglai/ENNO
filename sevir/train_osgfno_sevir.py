@@ -12,7 +12,7 @@ jump each); the best-validation model is kept.
 Test (as train_sevir.py): from origin 36, for each test step e (5-min frames), lead L by floor(L/e) jumps of e*5 min
 and one jump of the remainder; leads 5..60 min, the odd ones never observed in training.
 
---tin T > 1 (history input; not used in the paper): the network input is the last T observed frames (10-min
+--tin T > 1 (history input; T = 10 in the main table of the paper): the network input is the last T observed frames (10-min
 spacing) plus the step; output = last frame + step * net (DUE osg_fno2d with problem_dim T, decoder to 1 channel).
 Semigroup term: the history at the intermediate time D1 is the observed frames up to the start time followed by the
 model's own predictions at 10, 20, ..., D1 min (gradients through all of them). Test: lead L from the history at
@@ -20,6 +20,7 @@ base = e*floor(L/e) (e*(L/e - 1) when e divides L) by one jump; history frames a
 earlier predictions on the 10-min grid, so the test steps e must be multiples of the observation interval.
 
     python sevir/train_osgfno_sevir.py --name ir069f_osgfno_s0 --seed 0 --steps 50000 --val-every 1000
+    python sevir/train_osgfno_sevir.py --name ir069f_osg10_s0 --seed 0 --steps 50000 --val-every 1000 --tin 10 --eval-steps 2,4,6,12
 """
 import argparse
 import json
@@ -99,7 +100,7 @@ TRAINED = CK is not None and CK["trained"]
 ORIGIN_OBS, HORIZON_OBS, KJ = ORIGIN // SO, HORIZON // SO, args.KJ
 print(f"data: train {train_np.shape}, val {val_np.shape}, test {test_np.shape} ({time.time() - t0:.0f} s)", flush=True)
 HOST = args.tin > 1                     # history input: training data stay in host memory, batches are copied over
-U = None if TRAINED else (np.ascontiguousarray(train_np) if HOST else torch.from_numpy(np.ascontiguousarray(train_np)).to(dev))
+U = None if TRAINED else (np.array(train_np) if HOST else torch.from_numpy(np.ascontiguousarray(train_np)).to(dev))
 print(f"training data loaded, on the device: {U is not None and not HOST} ({time.time() - t0:.0f} s)", flush=True)
 
 
