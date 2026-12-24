@@ -36,8 +36,8 @@ print(tex("ConvLSTM & 740k", load("convlstm", "10min+interp")))
 print(tex("NOMAD & 474k", load("nomad", "direct")))
 print(tex("Persistence & ---", pers))
 print("% ablation (means)")
-for lab, n in (("main", "encrec_couple"), ("independent fields", "encrec"), ("independent fields, no recon", "enc"),
-               ("independent fields, one frame", "enc1rec"), ("one frame, no enc", "noenc"),
+for lab, n in (("main", "encrec_couple"), ("independent fields", "encrec"), ("no recon", "enc_couple"),
+               ("one frame, enc", "enc1rec_couple"), ("one frame, no enc", "noenc"),
                ("one frame, no enc, w74", "noencw74")):
     a = load(n, "10min")
     print(tex(f"{lab} ({len(a)} seeds)", a, sd=False))

@@ -5,8 +5,9 @@
 # PART: enno, kno, convlstm, nomad                                  ten input frames (main table)
 #       osgfno, enno_state, kno1, tideeponet, pysteps, ewsindy      one or two input frames
 #       independent                                                 ENNO with independent instead of coupled latent fields
-#       ablation                                                    the latter without reconstruction term or with one input
-#                                                                   frame; no encoder and a wider f (seed 0 in the paper)
+#       ablation                                                    ENNO without reconstruction term or with one input frame;
+#                                                                   no encoder and a wider f (seed 0 in the paper)
+#       ablation_independent                                        the first two with independent latent fields (not in the paper)
 #       figures                                                     predictions for one test event and the figures
 #       tables                                                      LaTeX rows from the stored results
 # The training scripts accept --time-budget SECONDS: they stop with a checkpoint, and the same command resumes them.
@@ -42,10 +43,14 @@ enno_state)
     enno noenc ;;
 ablation)
     source env_jax.sh
+    enno enc_couple --tin 10 --latent 4 --couple
+    enno enc1rec_couple --tin 1 --latent 4 --recon 1 --couple
+    enno noencw74 --width 74 ;;
+ablation_independent)
+    source env_jax.sh
     enno enc --tin 10 --latent 4
     enno enc1rec --tin 1 --latent 4 --recon 1
-    enno enc1 --tin 1 --latent 4
-    enno noencw74 --width 74 ;;
+    enno enc1 --tin 1 --latent 4 ;;
 kno) torch_run kno train_kno_sevir.py --obs-stride 2 ;;
 kno1) torch_run kno1 train_kno_sevir.py --obs-stride 2 --tin 1 ;;
 osgfno) torch_run osgfno train_osgfno_sevir.py ;;
