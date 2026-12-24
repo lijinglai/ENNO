@@ -21,6 +21,7 @@ earlier predictions on the 10-min grid, so the test steps e must be multiples of
 
     python sevir/train_osgfno_sevir.py --name ir069f_osgfno_s0 --seed 0 --steps 50000 --val-every 1000
     python sevir/train_osgfno_sevir.py --name ir069f_osg10_s0 --seed 0 --steps 50000 --val-every 1000 --tin 10 --eval-steps 2,4,6,12
+    (the smaller version of the main table, 12,929 parameters: --name ir069f_osg10w4m7_s0 ... --width 4 --modes 7)
 """
 import argparse
 import json

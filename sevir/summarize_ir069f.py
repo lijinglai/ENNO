@@ -12,7 +12,7 @@ import numpy as np
 RES = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "results", "sevir")
 LEADS = (5, 10, 15, 20, 30, 60)
 NAMES = ("encrec_couple", "enc_couple", "enc1rec_couple", "encrec", "enc", "noenc", "noencw74", "enc1", "enc1rec", "osg10",
-         "kno", "kno1", "osgfno", "convlstm", "pysteps", "tideeponet", "nomad", "ewsindy", "ewsindy_sel")
+         "osg10w4m7", "kno", "kno1", "osgfno", "convlstm", "pysteps", "tideeponet", "nomad", "ewsindy", "ewsindy_sel")
 
 
 def row(vals):
