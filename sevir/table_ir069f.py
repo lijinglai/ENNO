@@ -1,5 +1,6 @@
 """LaTeX rows of the IR069 tables (MSE x 1e-2, units of the training variance): mean and sample standard deviation over
-the training seeds of the pooled MSE over the 2,439 test events, from results/sevir/ir069f_*/test_best.json.
+the training seeds of the pooled MSE over the 2,439 test events, from results/sevir/ir069f_*/test_best.json. ConvLSTM is
+not included (README.md).
 
     python sevir/table_ir069f.py
 """
@@ -34,7 +35,6 @@ print(tex("ENNO & 12.3k", load("encrec_couple", "10min")))
 print(tex("OSG-FNO & 12.9k", load("osg10w4m7", "30min")))
 print(tex("OSG-FNO & 84k", load("osg10", "30min")))
 print(tex("KNO & 74k", load("kno", "10min+interp")))
-print(tex("ConvLSTM & 740k", load("convlstm", "10min+interp")))
 print(tex("NOMAD & 474k", load("nomad", "direct")))
 print(tex("Persistence & ---", pers))
 print("% ablation (means)")
@@ -53,5 +53,3 @@ print(tex("KNO & 74k", load("kno1", "10min+interp")))
 print(tex("pysteps", load("pysteps", "pysteps")))
 print(tex("TI-DeepONet & 575k", load("tideeponet", "60min")))
 print(tex("E-WSINDy & 13 terms", load("ewsindy_sel", "ewsindy")))
-print("% ConvLSTM after 50,000 updates")
-print(tex("ConvLSTM final", load("convlstm", "10min+interp", "test_final.json")))

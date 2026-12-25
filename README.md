@@ -11,8 +11,14 @@ ENNO advances a field by one exponential Euler step of any size `s`:
 `A` is a learned differential operator with constant coefficients (a polynomial Fourier symbol), `f` a pointwise neural
 network acting on `v` and its derivatives. One trained model predicts across step sizes, also sizes not used in training.
 
-The repository contains the model, all baselines, the training and evaluation scripts of every experiment in the paper
-and its supplement, and the stored results from which the tables and figures are made.
+The repository contains the model, all baselines but one, the training and evaluation scripts of every experiment in the
+paper and its supplement, and the stored results from which the tables and figures are made. Not included is the ConvLSTM
+baseline of the SEVIR example:
+
+> X. Shi, Z. Chen, H. Wang, D.-Y. Yeung, W.-k. Wong and W.-c. Woo, *Convolutional LSTM Network: A Machine Learning Approach
+> for Precipitation Nowcasting*, Advances in Neural Information Processing Systems 28, 802–810, 2015.
+
+We used the ConvLSTM cell of <https://github.com/TUM-LMF/MTLCC-pytorch>; the settings are given in the supplement.
 
 ## Contents
 
@@ -29,7 +35,7 @@ and its supplement, and the stored results from which the tables and figures are
 | `analysis/` | step sweeps, stability bounds, recovered right-hand sides, figures |
 | `cost/` | training and inference time, FLOPs, memory |
 | `baselines/` | one-dimensional OSG-FNO; weak-form SINDy in one and two dimensions |
-| `third_party/` | reduced copies of KoopmanLab and DUE, a ConvLSTM cell (own licences, see `THIRD_PARTY.md`) |
+| `third_party/` | reduced copies of KoopmanLab and DUE (own licences, see `THIRD_PARTY.md`) |
 | `data/` | empty; `data/README.md` describes every data file and how to obtain it |
 | `results/` | stored results of the paper; `results/README.md` describes the files |
 | `environment/` | package versions |

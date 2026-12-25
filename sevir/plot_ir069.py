@@ -1,7 +1,8 @@
-"""Figures of the IR069 example from results/sevir/figures/pred_{enno,kno,convlstm}.npz (sevir/predict_ir069.py).
+"""Figures of the IR069 example from results/sevir/figures/pred_{enno,kno}.npz (sevir/predict_ir069.py).
 
   ir069_pred.pdf       : last input frame, observed frames and ENNO at 5, 15, 30, 60 min
-  ir069_comparison.pdf : observed frames, ENNO, KNO and ConvLSTM at the same lead times
+  ir069_comparison.pdf : observed frames, ENNO and KNO at the same lead times (the figure of the paper also has a row for
+                         ConvLSTM, which is not in this repository)
 
     python sevir/plot_ir069.py
 """
@@ -15,7 +16,7 @@ import numpy as np
 
 D = os.path.join(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "results", "sevir"), "figures")
 plt.rcParams.update({"font.family": "STIXGeneral", "mathtext.fontset": "stix", "font.size": 9, "pdf.fonttype": 42})
-P = {m: np.load(f"{D}/pred_{m}.npz") for m in ("enno", "kno", "convlstm")}
+P = {m: np.load(f"{D}/pred_{m}.npz") for m in ("enno", "kno")}
 assert len({int(z["event"]) for z in P.values()}) == 1
 truth = P["enno"]["truth"].astype(np.float32)          # frames 18..48 (history from frame 18, origin 36), deg C
 u0, fut = truth[18], truth[19:]
@@ -60,9 +61,9 @@ fig.savefig(f"{D}/ir069_pred.pdf", dpi=300)
 fig.savefig(f"{D}/ir069_pred.png", dpi=150)
 
 # comparison
-rows = [("observed", fut), ("ENNO", P["enno"]["pred"]), ("KNO", P["kno"]["pred"]), ("ConvLSTM", P["convlstm"]["pred"])]
-fig, axs = plt.subplots(4, 4, figsize=(5.6, 5.1))
-fig.subplots_adjust(left=0.045, right=0.87, bottom=0.01, top=0.955, wspace=0.04, hspace=0.04)
+rows = [("observed", fut), ("ENNO", P["enno"]["pred"]), ("KNO", P["kno"]["pred"])]
+fig, axs = plt.subplots(3, 4, figsize=(5.6, 3.88))
+fig.subplots_adjust(left=0.045, right=0.87, bottom=0.013, top=0.941, wspace=0.04, hspace=0.04)
 for r, (lab, X) in enumerate(rows):
     for c, i in enumerate(j):
         im = axs[r, c].imshow(X[i].astype(np.float32), **kw)

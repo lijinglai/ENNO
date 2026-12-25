@@ -2,7 +2,7 @@
 # SEVIR IR069 experiments: commands of the reported runs. Run from the package folder; needs the arrays written by
 # sevir/convert_ir069.py in data/sevir (data/README.md).
 #   bash sevir/run_sevir.sh PART [SEED ...]          default seeds 0 1 2 3 4
-# PART: enno, osgfno10, osgfno10_small, kno, convlstm, nomad        ten input frames (main table)
+# PART: enno, osgfno10, osgfno10_small, kno, nomad                  ten input frames (main table)
 #       osgfno, enno_state, kno1, tideeponet, pysteps, ewsindy      one or two input frames
 #       independent                                                 ENNO with independent instead of coupled latent fields
 #       ablation                                                    ENNO without reconstruction term or with one input frame;
@@ -56,7 +56,6 @@ kno1) torch_run kno1 train_kno_sevir.py --obs-stride 2 --tin 1 ;;
 osgfno10) torch_run osg10 train_osgfno_sevir.py --tin 10 --eval-steps 2,4,6,12 ;;
 osgfno10_small) torch_run osg10w4m7 train_osgfno_sevir.py --tin 10 --eval-steps 2,4,6,12 --width 4 --modes 7 ;;
 osgfno) torch_run osgfno train_osgfno_sevir.py ;;
-convlstm) torch_run convlstm train_convlstm_ir069.py ;;
 tideeponet) torch_run tideeponet train_dono_sevir.py --model tideeponet ;;
 nomad) torch_run nomad train_dono_sevir.py --model nomad ;;
 pysteps)                                                  # CPU, no random numbers
@@ -71,7 +70,6 @@ figures)
     python sevir/predict_ir069.py --model enno
     source env_torch.sh
     python sevir/predict_ir069.py --model kno
-    python sevir/predict_ir069.py --model convlstm
     python sevir/plot_ir069.py ;;
 tables)
     python sevir/table_ir069f.py ;;

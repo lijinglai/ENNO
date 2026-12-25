@@ -4,11 +4,11 @@ Every model is evaluated on the whole test set as in its training script (the po
 results/sevir/<name>/test_best.json) and the predictions for one event are saved (results/sevir/figures/pred_<model>.npz).
 The event is the one whose ENNO error, averaged over the leads 5, ..., 60 min, is the median over the test events; the enno
 run selects it (event.json) and must come first.
-  enno          : 10-min steps, odd leads with one final 5-min step
-  osgfno        : every lead by one jump
-  kno, convlstm : 10-min steps, odd leads by linear interpolation in time
+  enno   : 10-min steps, odd leads with one final 5-min step
+  osgfno : every lead by one jump
+  kno    : 10-min steps, odd leads by linear interpolation in time
 
-    python sevir/predict_ir069.py --model enno       (then kno, convlstm)
+    python sevir/predict_ir069.py --model enno       (then kno)
 The evaluation can be split: --part i evaluates the events i::8, --merge combines the parts and selects the event,
 --event-only skips the evaluation on the whole test set.
 """
@@ -21,7 +21,7 @@ import time
 import numpy as np
 
 p = argparse.ArgumentParser()
-p.add_argument("--model", choices=["enno", "kno", "osgfno", "convlstm"], required=True)
+p.add_argument("--model", choices=["enno", "kno", "osgfno"], required=True)
 p.add_argument("--part", type=int, default=None)
 p.add_argument("--sub", type=int, default=1, help="with --part: only every sub-th event of the part")
 p.add_argument("--merge", action="store_true")
@@ -31,8 +31,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RES = os.path.join(ROOT, "results", "sevir")
 OUT = os.path.join(RES, "figures")
 os.makedirs(OUT, exist_ok=True)
-NAME = dict(enno="ir069f_encrec_couple_s0",kno="ir069f_kno_s0", osgfno="ir069f_osgfno_s0", convlstm="ir069f_convlstm_s0")[a.model]
-KEY = dict(enno="10min", kno="10min+interp", osgfno="60min", convlstm="10min+interp")[a.model]
+NAME = dict(enno="ir069f_encrec_couple_s0",kno="ir069f_kno_s0", osgfno="ir069f_osgfno_s0")[a.model]
+KEY = dict(enno="10min", kno="10min+interp", osgfno="60min")[a.model]
 norm = json.load(open(f"{ROOT}/data/sevir/ir069_full_norm.json"))
 OFF, SC = float(norm["mean"]), float(norm["std"])
 ORIGIN, H, SO, TIN, B = 36, 12, 2, 10, 25
@@ -63,26 +63,18 @@ if a.model == "enno":
 else:
     import torch
     torch.backends.cuda.matmul.allow_tf32 = False
-    torch.backends.cudnn.allow_tf32 = a.model == "convlstm"
+    torch.backends.cudnn.allow_tf32 = False
     dev = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     if a.model == "kno":
         sys.path.insert(0, os.path.join(ROOT, "third_party"))
         from koopmanlab.models import kno
         m = kno.KNO2d(kno.encoder_mlp(TIN, 16), kno.decoder_mlp(TIN, 16), 16, modes_x=12, modes_y=12, decompose=6)
-    elif a.model == "osgfno":
+    else:
         sys.path.insert(0, os.path.join(ROOT, "third_party"))
         from due.networks.fno import osg_fno2d
         torch.set_float32_matmul_precision("highest")
         cfg = dict(problem_dim=1, modes1=12, modes2=12, depth=4, width=6, activation="gelu")
         m = osg_fno2d(np.full(1, -1.0, np.float32), np.full(1, 1.0, np.float32), 10.0, 60.0, cfg, multiscale=False)
-    else:
-        src = open(os.path.join(HERE, "train_convlstm_ir069.py")).read()
-        i0, i1 = src.index("class ConvLSTMNowcast"), src.index("def make_model():")
-        sys.path.insert(0, os.path.join(ROOT, "third_party"))
-        from convlstm import ConvLSTMCell
-        g = dict(nn=torch.nn, torch=torch, checkpoint=None, ConvLSTMCell=ConvLSTMCell, N=192)
-        exec(compile(src[i0:i1], "convlstm_model", "exec"), g)
-        m = g["ConvLSTMNowcast"]()
     m = m.to(dev)
     m.load_state_dict(torch.load(f"{RES}/{NAME}/model_best.pt", map_location=dev))
     m.eval()
@@ -99,7 +91,7 @@ else:
         win = X[:, ORIGIN - SO * (TIN - 1):ORIGIN + 1:SO]
         states = [win[:, -1]]
         for _ in range(H // SO):
-            y = m(win.permute(0, 2, 3, 1))[0][..., -1] if a.model == "kno" else m(win)
+            y = m(win.permute(0, 2, 3, 1))[0][..., -1]
             states.append(y)
             win = torch.cat([win[:, 1:], y[:, None]], dim=1)
         out = [states[L // 2] if L % 2 == 0 else 0.5 * (states[L // 2] + states[L // 2 + 1]) for L in range(1, H + 1)]
