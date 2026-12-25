@@ -14,13 +14,13 @@ RUNS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
 # label, run name, key of the predictions in summary.json["main_wave"] (without _step1 / _step2)
 METHODS = [("ENNO", "mw_d4", "enno"), ("TI-DeepONet", "mw_tideeponet", "tideeponet"), ("E-WSINDy", "mw_ewsindy", "ewsindy"),
            ("OSG-FNO", "mw_osgfno", "osgfno"), ("KNO", "mw_kno", "kno"), ("NOMAD", "mw_nomad", "nomad"),
-           ("Persistence", "mw_d4", "persistence")]
+           ("Translation", "mw_translation", "translation"), ("Persistence", "mw_d4", "persistence")]
 ABLATION = [("d = 1", "mw_d1"), ("d = 2", "mw_d2"), ("d = 3", "mw_d3"), ("d = 4", "mw_d4"), ("steps {2}", "mw_d4_t2"),
             ("steps {2, 10}", "mw_d4_t2_10"), ("steps {2, 4, 10}", "mw_d4_t2_4_10"), ("encoder-decoder, ten frames", "mw_enc_d4")]
 
 
 def row(run, key):
-    files = sorted(glob.glob(os.path.join(RUNS, f"{run}_s[0-9]", "summary.json")))
+    files = sorted(glob.glob(os.path.join(RUNS, f"{run}_s[0-9]", "summary.json"))) or [os.path.join(RUNS, run, "summary.json")]
     vals = []
     for f in files:
         d = json.load(open(f))["main_wave"]

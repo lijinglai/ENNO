@@ -4,6 +4,7 @@
 #   bash flume/run_flume.sh PART [SEED ...]          default seeds 0 1 2 3 4
 # PART: enno, osgfno, kno, tideeponet, nomad, ewsindy    methods of the flume table
 #       degree, steps, encoder                            ENNO ablations
+#       reference                                         translation at the speed of a solitary wave; crest speeds (CPU)
 #       figure                                            predictions of the main model (seed 0) and the figure
 #       tables                                            mean and standard deviation over the seeds
 set -e
@@ -44,6 +45,10 @@ ewsindy)                                                  # CPU
     source env_torch.sh
     for S in $SEEDS; do python flume/run_ewsindy_mw.py --seed $S; done
     python flume/summarize_ewsindy_mw.py ;;
+reference)
+    source env_torch.sh
+    python flume/translation.py
+    python flume/wave_speed.py ;;
 figure)
     source env_jax.sh
     python flume/train_soliton.py --name mw_d4_s0 --seed 0 --rollout 20 --horizon 10 --K 100 --d 4 --M 2 --taus 2,4 \

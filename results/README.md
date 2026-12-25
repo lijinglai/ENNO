@@ -41,13 +41,15 @@ Runs `<method>_noise<5|20>_s<seed>`; `enno_t1`: training step size {1}, `enno_no
 ## `flume/`
 
 Runs `mw_<method>_s<seed>`; ENNO: `mw_d<degree>`, `mw_d4_t2`, `_t2_10`, `_t2_4_10` (training step sizes in frames),
-`mw_enc_d4` (encoder and decoder, ten input frames).
+`mw_enc_d4` (encoder and decoder, ten input frames). `mw_translation`: the initial frame translated at the speed of a
+solitary wave (`flume/translation.py`).
 
 - `summary.json`, entry `main_wave`: for steps of one (`_step1`) and two (`_step2`) frames, the lead times `lead_s` (s),
   `E_mw` (fraction of the wave amplitude), the errors of the crest position `crest_pos_cm` (cm) and of the crest height
   `crest_height` (fraction of the amplitude).
 - `mw_d4_s0/test_predictions.npz`: for every test start i, `s<i>_truth`, `s<i>_p1`, `s<i>_p2` = measured elevation and
   prediction with steps of one and two frames (frame, x), in cm; `x` in cm.
+- `wave_speed.json`: crest speed (cm/s) in the seven test runs, measured and predicted (`flume/wave_speed.py`).
 
 ## `sevir/`
 

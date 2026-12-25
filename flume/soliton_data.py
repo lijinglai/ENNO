@@ -21,6 +21,22 @@ import numpy as np
 from scipy.io import loadmat
 from scipy.ndimage import median_filter
 
+FPS = 50.0                       # frames per second
+H0, G0 = 3.2, 981.0              # water depth (cm), gravitational acceleration (cm/s^2)
+
+
+def crest(u, dx):
+    """(m, n_obs) -> crest position (cm) and height: maximum of the parabola fitted to the seven points around the highest
+    one (flume/translation.py, flume/wave_speed.py)."""
+    pos, height, s = [], [], np.arange(-3, 4)
+    for r in u:
+        i = min(max(int(np.argmax(r)), 3), len(r) - 4)
+        q = np.polyfit(s, r[i - 3:i + 4], 2)
+        s0 = float(np.clip(-q[1] / (2 * q[0]), -3, 3)) if q[0] < 0 else 0.0
+        pos.append((i + 0.5 + s0) * dx)
+        height.append(np.polyval(q, s0))
+    return np.array(pos), np.array(height)
+
 
 class SolitonData:
     def __init__(self, path, coarsen=8, entry_max=25.9, lam=7.0):
